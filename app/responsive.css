@@ -1,0 +1,616 @@
+@media (max-width: 1100px) {
+  .shell {
+    width: 93%;
+  }
+  nav {
+    gap: 22px;
+  }
+  .card {
+    padding-inline: 21px;
+  }
+  .hero-art {
+    width: 67%;
+  }
+  .state {
+    display: none;
+  }
+  .progress-data {
+    gap: 16px;
+  }
+  .dashboard-grid,
+  .detail-grid {
+    gap: 18px;
+  }
+  .hero-copy {
+    width: 64%;
+  }
+}
+@media (max-width: 930px) {
+  .brand {
+    font-size: 24px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .top {
+    gap: 12px;
+    height: 68px;
+  }
+  nav a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  nav {
+    gap: 16px;
+  }
+  .divider {
+    margin-inline: 6px;
+  }
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .card {
+    padding-inline: 18px;
+  }
+  .progress-data {
+    gap: 14px;
+  }
+  .ring {
+    height: 99px;
+    width: 99px;
+  }
+  .ring > div {
+    height: 82px;
+    width: 82px;
+  }
+  .ring b {
+    font-size: 23px;
+  }
+  .days span {
+    width: 30px;
+    height: 30px;
+  }
+  .plan-row {
+    gap: 11px;
+  }
+  .plan-row small {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .hero {
+    min-height: 250px;
+  }
+  .hero-art {
+    mask-image: linear-gradient(90deg, transparent, #000 45%);
+  }
+  .hero-copy {
+    padding-block: 28px;
+  }
+  .meta {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .meta span {
+    gap: 4px;
+  }
+  .hero h2.long {
+    font-size: 27px;
+  }
+}
+@media (max-width: 800px) {
+  .top {
+    height: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+  }
+  .tools {
+    justify-self: end;
+    height: 62px;
+    gap: 9px;
+  }
+  .profile span {
+    height: 34px;
+    width: 34px;
+  }
+  nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+    height: 47px;
+    padding: 0 3%;
+  }
+  nav a {
+    gap: 8px;
+  }
+  .heading {
+    margin: 24px 0 19px;
+    flex-wrap: wrap;
+  }
+  .heading h1 {
+    font-size: 29px;
+  }
+  .hero h2 {
+    font-size: 30px;
+  }
+  .hero h2.long {
+    font-size: 26px;
+  }
+  .hero-copy {
+    width: 69%;
+    padding: 25px;
+  }
+  .meta {
+    gap: 7px;
+  }
+  .hero-art {
+    width: 71%;
+    mask-image: linear-gradient(90deg, transparent 6%, #000 52%);
+  }
+  .dashboard-grid,
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-side {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: start;
+  }
+  .plan-row small {
+    font-size: 13px;
+  }
+  .card {
+    padding-inline: 21px;
+  }
+  .filters button {
+    padding-inline: 13px;
+  }
+  .state {
+    display: inline-block;
+  }
+  .detail h1 {
+    margin-bottom: 20px;
+  }
+  .detail-grid aside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .days {
+    gap: 2px;
+  }
+  .days span {
+    width: 29px;
+    height: 29px;
+  }
+  .breakdown .between {
+    font-size: 12px;
+  }
+  .detail > .between:first-child,
+  .detail > .back {
+    margin-block: 20px;
+  }
+  .progress-data {
+    flex-wrap: wrap;
+  }
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 665px) {
+  .detail-grid aside,
+  .dash-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell {
+    width: 92%;
+  }
+  .heading h1 {
+    font-size: 27px;
+  }
+  .date {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .hero {
+    display: block;
+    border-radius: 17px;
+    padding-bottom: 119px;
+  }
+  .hero-art {
+    inset: auto 0 0 0;
+    height: 51%;
+    width: 100%;
+    background-size: cover;
+    background-position: center 25%;
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+  .hero-copy {
+    width: 100%;
+    padding: 22px 21px 0;
+  }
+  .hero h2,
+  .hero h2.long {
+    font-size: clamp(25px, 6.4vw, 32px);
+    margin: 14px 0 10px;
+  }
+  .hero-label {
+    font-size: 12.5px;
+  }
+  .hero .badge {
+    font-size: 12.5px;
+  }
+  .hero-nav {
+    bottom: 15px;
+    right: 15px;
+    gap: 8px;
+  }
+  .hero-nav button {
+    width: 34px;
+    height: 34px;
+  }
+  .hero .actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .save {
+    background: #ffffffde;
+  }
+  .primary,
+  .secondary,
+  .save {
+    font-size: 14px;
+    height: 42px;
+    padding-inline: 15px;
+  }
+  .save {
+    padding: 0;
+    width: 42px;
+  }
+  .meta {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .meta svg {
+    height: 14px;
+    width: 14px;
+  }
+  .actions {
+    position: relative;
+  }
+  .card {
+    border-radius: 16px;
+  }
+  .dashboard-grid {
+    margin-top: 18px;
+  }
+  .state {
+    display: none;
+  }
+  nav {
+    padding: 0;
+    gap: 8px;
+  }
+  nav a {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 3px;
+    justify-content: center;
+    padding-bottom: 6px;
+    flex: 1;
+  }
+  nav {
+    height: 53px;
+  }
+  .profile {
+    gap: 5px;
+  }
+  .tools {
+    height: 59px;
+  }
+  .heading {
+    margin: 20px 0 16px;
+  }
+  .date svg {
+    height: 15px;
+    width: 15px;
+  }
+  .schedule,
+  .progress,
+  .streak {
+    padding: 19px 17px;
+  }
+  .schedule {
+    padding-bottom: 4px;
+  }
+  .progress {
+    padding-bottom: 0;
+  }
+  .progress-data {
+    gap: 24px;
+  }
+  .ring {
+    width: 108px;
+    height: 108px;
+  }
+  .ring > div {
+    width: 90px;
+    height: 90px;
+  }
+  .breakdown .between {
+    font-size: 13px;
+  }
+  .days span {
+    width: 33px;
+    height: 33px;
+  }
+  .schedule .filters {
+    margin-top: 16px;
+    padding-bottom: 17px;
+  }
+  .card h2 {
+    font-size: 19px;
+  }
+  .plan-row b {
+    font-size: 15px;
+  }
+  .plan-row .tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .tile svg {
+    width: 21px;
+  }
+  .plan-row small {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .go {
+    height: 29px;
+    width: 29px;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .filters button {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+  .plan-row {
+    padding-block: 16px;
+  }
+  .question {
+    font-size: 20px;
+  }
+  .detail h1 {
+    font-size: 29px;
+  }
+  .detail > .row {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .reader,
+  .editor,
+  .outline,
+  .collection,
+  .dialog-body {
+    padding: 20px 17px;
+  }
+  .reader p,
+  .editor > p {
+    font-size: 16px;
+  }
+  .reader h2 {
+    font-size: 21px;
+  }
+  .reader .lab p,
+  .reader .example p {
+    font-size: 15px;
+  }
+  .lab,
+  .example,
+  .feedback {
+    padding: 15px;
+  }
+  .court-btns button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .options button {
+    padding: 12px;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .stages span {
+    font-size: 12px;
+  }
+  .outline summary {
+    gap: 10px;
+  }
+  .collection .itemLink {
+    margin-inline: 0;
+  }
+  .itemLink small {
+    font-size: 12px;
+  }
+  .editor .between {
+    flex-wrap: wrap;
+  }
+  .notes-grid {
+    margin-top: 17px;
+  }
+  textarea,
+  input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .hero {
+    padding-bottom: 133px;
+  }
+  .hero-art {
+    height: 46%;
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .hero-copy {
+    padding-inline: 18px;
+  }
+  .meta {
+    gap: 6px;
+    letter-spacing: -0.02em;
+  }
+  .meta span {
+    gap: 4px;
+  }
+  .heading:has(.date) {
+    display: block;
+  }
+  .date {
+    margin-top: 4px;
+  }
+  .date svg {
+    display: none;
+  }
+  .heading h1 {
+    font-size: 26px;
+  }
+  .schedule .between {
+    gap: 5px;
+  }
+  .week-input {
+    gap: 2px;
+  }
+  .week-input label {
+    font-size: 13px;
+  }
+  .week-input button {
+    height: 32px;
+    width: 27px;
+  }
+  .plan-row small {
+    flex-wrap: wrap;
+    row-gap: 1px;
+  }
+  .plan-row {
+    gap: 10px;
+  }
+  .card.schedule,
+  .card.collection {
+    padding-inline: 15px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding-inline: 10px;
+  }
+  .lab .between {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  nav a {
+    font-size: 11px;
+  }
+  .meta {
+    font-size: 11.5px;
+  }
+  .hero-copy {
+    padding-inline: 14px;
+  }
+  .hero h2,
+  .hero h2.long {
+    font-size: 23px;
+  }
+  .filters button {
+    padding-inline: 8px;
+    font-size: 11.5px;
+  }
+  .filters {
+    gap: 4px;
+  }
+  .card.schedule,
+  .card.collection {
+    padding-inline: 12px;
+  }
+  .week-input button {
+    width: 23px;
+  }
+  .plan-row small {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .plan-row {
+    gap: 8px;
+  }
+  .plan-row .tile {
+    width: 35px;
+    height: 36px;
+  }
+  .schedule h2 {
+    font-size: 17px;
+  }
+  .progress-data {
+    gap: 12px;
+  }
+  .ring {
+    width: 90px;
+    height: 90px;
+  }
+  .ring > div {
+    width: 76px;
+    height: 76px;
+  }
+  .go {
+    width: 24px;
+    height: 24px;
+  }
+  .detail .row {
+    flex-wrap: wrap;
+  }
+  .reader,
+  .editor {
+    padding-inline: 14px;
+  }
+  .stages span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .tools {
+    gap: 3px;
+  }
+  .filters button {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .meta svg {
+    display: none;
+  }
+  .stages span {
+    font-size: 10px;
+  }
+  .hero h2 {
+    font-size: 21px;
+  }
+  .days span {
+    height: 28px;
+    width: 28px;
+  }
+  .secondary {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

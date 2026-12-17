@@ -1,0 +1,485 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Studia//Learning plan//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lesson-law-1-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261221T190000
+DTEND:20261221T191200
+SUMMARY:Indian Law · The Indian Legal System
+URL:https://sha1999.github.io/learning-app/#lesson/law-1
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-1-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261224T190000
+DTEND:20261224T191500
+SUMMARY:Indian Law · Map a case through the courts
+URL:https://sha1999.github.io/learning-app/#assignment/law-1
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-1-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261222T190000
+DTEND:20261222T191200
+SUMMARY:MS Psychology · Thinking Like a Psychologist
+URL:https://sha1999.github.io/learning-app/#lesson/mind-1
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-1-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261225T190000
+DTEND:20261225T191500
+SUMMARY:MS Psychology · Design a mini experiment
+URL:https://sha1999.github.io/learning-app/#assignment/mind-1
+END:VEVENT
+BEGIN:VEVENT
+UID:review-1-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261227T190000
+DTEND:20261227T191500
+SUMMARY:Studia · Week 1 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-2-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261228T190000
+DTEND:20261228T191500
+SUMMARY:Indian Law · Reading a Judgment
+URL:https://sha1999.github.io/learning-app/#lesson/law-2
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-2-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261231T190000
+DTEND:20261231T192000
+SUMMARY:Indian Law · Brief the notice decision
+URL:https://sha1999.github.io/learning-app/#assignment/law-2
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-2-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20261229T190000
+DTEND:20261229T191400
+SUMMARY:MS Psychology · Reliability and Validity
+URL:https://sha1999.github.io/learning-app/#lesson/mind-2
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-2-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270101T190000
+DTEND:20270101T191500
+SUMMARY:MS Psychology · Audit a study-skills scale
+URL:https://sha1999.github.io/learning-app/#assignment/mind-2
+END:VEVENT
+BEGIN:VEVENT
+UID:review-2-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270103T190000
+DTEND:20270103T191500
+SUMMARY:Studia · Week 2 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-3-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270104T190000
+DTEND:20270104T191300
+SUMMARY:Indian Law · Offer and Acceptance
+URL:https://sha1999.github.io/learning-app/#lesson/law-3
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-3-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270107T190000
+DTEND:20270107T191500
+SUMMARY:Indian Law · Redraft the negotiation
+URL:https://sha1999.github.io/learning-app/#assignment/law-3
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-3-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270105T190000
+DTEND:20270105T191300
+SUMMARY:MS Psychology · Ethics and Sampling
+URL:https://sha1999.github.io/learning-app/#lesson/mind-3
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-3-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270108T190000
+DTEND:20270108T191500
+SUMMARY:MS Psychology · Repair a recruitment message
+URL:https://sha1999.github.io/learning-app/#assignment/mind-3
+END:VEVENT
+BEGIN:VEVENT
+UID:review-3-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270110T190000
+DTEND:20270110T191500
+SUMMARY:Studia · Week 3 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-4-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270111T190000
+DTEND:20270111T191500
+SUMMARY:Indian Law · Damages for Breach
+URL:https://sha1999.github.io/learning-app/#lesson/law-4
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-4-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270114T190000
+DTEND:20270114T192000
+SUMMARY:Indian Law · Calculate a damages claim
+URL:https://sha1999.github.io/learning-app/#assignment/law-4
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-4-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270112T190000
+DTEND:20270112T191500
+SUMMARY:MS Psychology · Correlation and Causation
+URL:https://sha1999.github.io/learning-app/#lesson/mind-4
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-4-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270115T190000
+DTEND:20270115T192000
+SUMMARY:MS Psychology · Challenge a headline
+URL:https://sha1999.github.io/learning-app/#assignment/mind-4
+END:VEVENT
+BEGIN:VEVENT
+UID:review-4-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270117T190000
+DTEND:20270117T191500
+SUMMARY:Studia · Week 4 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-5-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270118T190000
+DTEND:20270118T191400
+SUMMARY:Indian Law · Negligence in Everyday Life
+URL:https://sha1999.github.io/learning-app/#lesson/law-5
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-5-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270121T190000
+DTEND:20270121T192000
+SUMMARY:Indian Law · Argue both sides of a fall
+URL:https://sha1999.github.io/learning-app/#assignment/law-5
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-5-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270119T190000
+DTEND:20270119T191500
+SUMMARY:MS Psychology · Reading Data Distributions
+URL:https://sha1999.github.io/learning-app/#lesson/mind-5
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-5-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270122T190000
+DTEND:20270122T191500
+SUMMARY:MS Psychology · Write a results paragraph
+URL:https://sha1999.github.io/learning-app/#assignment/mind-5
+END:VEVENT
+BEGIN:VEVENT
+UID:review-5-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270124T190000
+DTEND:20270124T191500
+SUMMARY:Studia · Week 5 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-6-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270125T190000
+DTEND:20270125T191400
+SUMMARY:Indian Law · The Elements of Theft
+URL:https://sha1999.github.io/learning-app/#lesson/law-6
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-6-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270128T190000
+DTEND:20270128T192000
+SUMMARY:Indian Law · Test the missing-bag story
+URL:https://sha1999.github.io/learning-app/#assignment/law-6
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-6-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270126T190000
+DTEND:20270126T191400
+SUMMARY:MS Psychology · Neurons and Behaviour
+URL:https://sha1999.github.io/learning-app/#lesson/mind-6
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-6-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270129T190000
+DTEND:20270129T191500
+SUMMARY:MS Psychology · Explain a reaction time
+URL:https://sha1999.github.io/learning-app/#assignment/mind-6
+END:VEVENT
+BEGIN:VEVENT
+UID:review-6-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270131T190000
+DTEND:20270131T191500
+SUMMARY:Studia · Week 6 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-7-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270201T190000
+DTEND:20270201T191300
+SUMMARY:Indian Law · Who Must Prove What?
+URL:https://sha1999.github.io/learning-app/#lesson/law-7
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-7-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270204T190000
+DTEND:20270204T191500
+SUMMARY:Indian Law · Build an evidence table
+URL:https://sha1999.github.io/learning-app/#assignment/law-7
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-7-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270202T190000
+DTEND:20270202T191400
+SUMMARY:MS Psychology · Memory and Retrieval
+URL:https://sha1999.github.io/learning-app/#lesson/mind-7
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-7-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270205T190000
+DTEND:20270205T191500
+SUMMARY:MS Psychology · Build a memory test
+URL:https://sha1999.github.io/learning-app/#assignment/mind-7
+END:VEVENT
+BEGIN:VEVENT
+UID:review-7-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270207T190000
+DTEND:20270207T191500
+SUMMARY:Studia · Week 7 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-8-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270208T190000
+DTEND:20270208T191200
+SUMMARY:Indian Law · Promises and Property
+URL:https://sha1999.github.io/learning-app/#lesson/law-8
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-8-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270211T190000
+DTEND:20270211T191500
+SUMMARY:Indian Law · Explain a flat purchase
+URL:https://sha1999.github.io/learning-app/#assignment/law-8
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-8-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270209T190000
+DTEND:20270209T191400
+SUMMARY:MS Psychology · Development Across Time
+URL:https://sha1999.github.io/learning-app/#lesson/mind-8
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-8-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270212T190000
+DTEND:20270212T192000
+SUMMARY:MS Psychology · Compare two study designs
+URL:https://sha1999.github.io/learning-app/#assignment/mind-8
+END:VEVENT
+BEGIN:VEVENT
+UID:review-8-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270214T190000
+DTEND:20270214T191500
+SUMMARY:Studia · Week 8 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-9-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270215T190000
+DTEND:20270215T191500
+SUMMARY:Indian Law · Equality Before the Law
+URL:https://sha1999.github.io/learning-app/#lesson/law-9
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-9-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270218T190000
+DTEND:20270218T192000
+SUMMARY:Indian Law · Challenge a scholarship rule
+URL:https://sha1999.github.io/learning-app/#assignment/law-9
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-9-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270216T190000
+DTEND:20270216T191300
+SUMMARY:MS Psychology · Conformity and Social Influence
+URL:https://sha1999.github.io/learning-app/#lesson/mind-9
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-9-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270219T190000
+DTEND:20270219T192000
+SUMMARY:MS Psychology · Explain a jury-room disagreement
+URL:https://sha1999.github.io/learning-app/#assignment/mind-9
+END:VEVENT
+BEGIN:VEVENT
+UID:review-9-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270221T190000
+DTEND:20270221T191500
+SUMMARY:Studia · Week 9 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-10-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270222T190000
+DTEND:20270222T191500
+SUMMARY:Indian Law · Constitutional Remedies
+URL:https://sha1999.github.io/learning-app/#lesson/law-10
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-10-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270225T190000
+DTEND:20270225T192000
+SUMMARY:Indian Law · Draft a prayer for relief
+URL:https://sha1999.github.io/learning-app/#assignment/law-10
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-10-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270223T190000
+DTEND:20270223T191400
+SUMMARY:MS Psychology · Traits and Individual Differences
+URL:https://sha1999.github.io/learning-app/#lesson/mind-10
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-10-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270226T190000
+DTEND:20270226T191500
+SUMMARY:MS Psychology · Interpret a fictional trait score
+URL:https://sha1999.github.io/learning-app/#assignment/mind-10
+END:VEVENT
+BEGIN:VEVENT
+UID:review-10-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270228T190000
+DTEND:20270228T191500
+SUMMARY:Studia · Week 10 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-11-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270301T190000
+DTEND:20270301T191600
+SUMMARY:Indian Law · Arguing from Precedent
+URL:https://sha1999.github.io/learning-app/#lesson/law-11
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-11-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270304T190000
+DTEND:20270304T192000
+SUMMARY:Indian Law · Prepare a two-minute moot
+URL:https://sha1999.github.io/learning-app/#assignment/law-11
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-11-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270302T190000
+DTEND:20270302T191600
+SUMMARY:MS Psychology · Qualitative Coding
+URL:https://sha1999.github.io/learning-app/#lesson/mind-11
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-11-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270305T190000
+DTEND:20270305T192000
+SUMMARY:MS Psychology · Code three interview excerpts
+URL:https://sha1999.github.io/learning-app/#assignment/mind-11
+END:VEVENT
+BEGIN:VEVENT
+UID:review-11-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270307T190000
+DTEND:20270307T191500
+SUMMARY:Studia · Week 11 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-law-12-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270308T190000
+DTEND:20270308T192000
+SUMMARY:Indian Law · The Scholarship Moot
+URL:https://sha1999.github.io/learning-app/#lesson/law-12
+END:VEVENT
+BEGIN:VEVENT
+UID:write-law-12-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270311T190000
+DTEND:20270311T193500
+SUMMARY:Indian Law · Submit your final written argument
+URL:https://sha1999.github.io/learning-app/#assignment/law-12
+END:VEVENT
+BEGIN:VEVENT
+UID:lesson-mind-12-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270309T190000
+DTEND:20270309T192000
+SUMMARY:MS Psychology · A Research Proposal
+URL:https://sha1999.github.io/learning-app/#lesson/mind-12
+END:VEVENT
+BEGIN:VEVENT
+UID:write-mind-12-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270312T190000
+DTEND:20270312T193500
+SUMMARY:MS Psychology · Write your research proposal
+URL:https://sha1999.github.io/learning-app/#assignment/mind-12
+END:VEVENT
+BEGIN:VEVENT
+UID:review-12-2026-12-21@studia.local
+DTSTAMP:20261217T080551Z
+DTSTART:20270314T190000
+DTEND:20270314T191500
+SUMMARY:Studia · Week 12 review
+URL:https://sha1999.github.io/learning-app/#dashboard
+END:VEVENT
+END:VCALENDAR
