@@ -27,6 +27,18 @@ export type Work = {
   checks?: boolean[];
   submitted?: boolean;
   passedAt?: number;
+  lessonOpenedAt?: number;
+  assignmentOpenedAt?: number;
+  submittedAt?: number;
+  lastQuizAt?: number;
+  lastQuizScore?: number;
+  videoPosition?: number;
+  videoCompletedAt?: number;
+  exercise?: {
+    kind: string;
+    result: Record<string, number>;
+    completedAt: number;
+  };
 };
 export type Study = {
   name: string;

@@ -30,6 +30,9 @@ import { Curriculum, Assignments, Notebook, Editor } from "./library";
 import { Player } from "./player";
 import { StoryPage, Library } from "./stories/feed";
 import { type RecordStory, storyBank } from "./stories/model";
+import { AccountGate, type Account } from "./account";
+import { applyPatch, progressPatch } from "./cloud";
+import { useCloudSync } from "./cloud-sync";
 
 const nav = [
   { id: "dashboard", title: "Dashboard", Icon: LayoutDashboard },
@@ -38,7 +41,15 @@ const nav = [
   { id: "notebook", title: "Notebook", Icon: NotebookText },
 ];
 export default function App() {
-  const [study, setStudy] = useState<Study>(initial);
+  return (
+    <AccountGate>
+      {(account) => <StudyApp key={account?.id ?? "guest"} account={account} />}
+    </AccountGate>
+  );
+}
+
+function StudyApp({ account }: { account?: Account }) {
+  const [study, setStudy] = useState<Study>(account?.cache.current ?? initial);
   const persisted = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -47,6 +58,9 @@ export default function App() {
   const [modal, show] = useState("");
   const [query, search] = useState("");
   const [today, setToday] = useState<Date | null>(null);
+  const cloud = useCloudSync(account, study, ready);
+  const [accountError, setAccountError] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
   const [view, id] = path.split("/");
   const lesson = byId(id);
   const active =
@@ -64,7 +78,17 @@ export default function App() {
       const [section, target] = next.split("/");
       const unit = byId(target);
       if (unit && (section === "lesson" || section === "assignment")) {
-        setStudy((s) => ({ ...s, week: unit.week, focus: unit.subject }));
+        const visit =
+          section === "lesson" ? "lessonOpenedAt" : "assignmentOpenedAt";
+        setStudy((s) => ({
+          ...s,
+          week: unit.week,
+          focus: unit.subject,
+          work: {
+            ...s.work,
+            [unit.id]: { ...s.work[unit.id], [visit]: Date.now() },
+          },
+        }));
       }
       setPath(next);
       show("");
@@ -94,10 +118,11 @@ export default function App() {
       }
     }
     function sync(event: StorageEvent) {
-      if (event.key === key && event.newValue) loadStudy(event.newValue);
+      if (!account && event.key === key && event.newValue)
+        loadStudy(event.newValue);
     }
     try {
-      loadStudy(localStorage.getItem(key));
+      if (!account) loadStudy(localStorage.getItem(key));
     } catch {
       setOffline(true);
     }
@@ -119,7 +144,7 @@ export default function App() {
     if (path) window.scrollTo(0, 0);
   }, [path]);
   useEffect(() => {
-    if (ready && !offline)
+    if (!account && ready && !offline)
       try {
         const data = JSON.stringify(study);
         if (persisted.current !== data) {
@@ -129,7 +154,7 @@ export default function App() {
       } catch {
         setOffline(true);
       }
-  }, [study, ready, offline]);
+  }, [study, ready, offline, account]);
   function change(values: Partial<Study>) {
     setStudy((s) => ({ ...s, ...values }));
   }
@@ -260,6 +285,15 @@ export default function App() {
         </div>
       </header>
       <main className="shell">
+        {account &&
+          (!cloud.cacheAvailable ||
+            cloud.status.startsWith("Sync unavailable")) && (
+            <p role="status">
+              {cloud.status}{" "}
+              {!cloud.cacheAvailable &&
+                "Browser backup is unavailable. Keep this page open until syncing succeeds."}
+            </p>
+          )}
         {offline && (
           <p role="alert">
             Browser storage is unavailable. Export your work before leaving this
@@ -359,6 +393,12 @@ export default function App() {
       )}
       {modal === "profile" && (
         <Dialog close={close} title="Study profile">
+          {account && (
+            <div className="account-profile">
+              <b>{account.email}</b>
+              <small role="status">{cloud.status}</small>
+            </div>
+          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -379,9 +419,10 @@ export default function App() {
               />
             </label>
             <p>
-              Progress, notes and drafts are stored in this browser on this
-              device. Download a text copy of your scores and written work
-              anytime.
+              {account
+                ? "Your progress, notes and drafts sync to your private learning account."
+                : "Progress, notes and drafts are stored in this browser on this device."}{" "}
+              Download a text copy of your scores and written work anytime.
             </p>
             <div className="between">
               <button
@@ -395,6 +436,62 @@ export default function App() {
               <button className="primary">Save</button>
             </div>
           </form>
+          {account && (
+            <div className="account-profile">
+              <button
+                className="secondary"
+                onClick={() => {
+                  try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) {
+                      setAccountError(
+                        "There is no previous browser progress to import.",
+                      );
+                      return;
+                    }
+                    if (
+                      !window.confirm(
+                        "Import this browser's previous study progress into your account? Matching fields may be replaced.",
+                      )
+                    )
+                      return;
+                    const guest: Study = { ...initial, ...JSON.parse(raw) };
+                    setStudy((current) =>
+                      applyPatch(current, progressPatch(initial, guest)),
+                    );
+                    setAccountError(
+                      "Browser progress imported. Syncing to your account.",
+                    );
+                  } catch {
+                    setAccountError("Browser progress could not be imported.");
+                  }
+                }}
+              >
+                Import previous browser progress
+              </button>
+              <button
+                className="secondary"
+                disabled={signingOut}
+                onClick={async () => {
+                  setSigningOut(true);
+                  setAccountError("");
+                  try {
+                    await cloud.signOut();
+                  } catch (error) {
+                    setAccountError(
+                      error instanceof Error
+                        ? error.message
+                        : "Could not sign out.",
+                    );
+                    setSigningOut(false);
+                  }
+                }}
+              >
+                {signingOut ? "Signing out…" : "Sign out"}
+              </button>
+              {accountError && <p role="status">{accountError}</p>}
+            </div>
+          )}
         </Dialog>
       )}
     </>

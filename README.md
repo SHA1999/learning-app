@@ -14,7 +14,35 @@ The case summaries describe rulings at the time of the decision. Later legislati
 
 Use Node.js 22.15 or newer and npm. This project was tested with Node 22.15 on Windows. On the first run from a fresh checkout, run `npm ci`. Then run `npm run dev` and open [Studia](http://127.0.0.1:3050). On PowerShell, use `npm.cmd` if script execution is restricted.
 
-Keep the same browser and address for your study history. Your work lives in local storage for that origin. Clearing the site data removes it. Use **Assignments → Export portfolio** to save a readable text copy of your work. Accounts, cloud sync and remote grading are outside this version.
+Without Supabase configuration, your work lives in local storage for the current browser and origin. Use **Assignments → Export portfolio** to save a readable text copy of your work.
+
+## Supabase accounts and cloud progress
+
+1. Create a Supabase project or open your existing project. In its SQL Editor, run [`supabase/migrations/202612190001_study_progress.sql`](supabase/migrations/202612190001_study_progress.sql) once.
+2. Create `.env.local` in the project root with the project's URL and public publishable key (a legacy anon key also works):
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLIC_KEY
+   ```
+
+3. In Supabase Authentication settings, enable email/password sign-ins. Set the Site URL to the deployed app and allow `http://127.0.0.1:3050/` and `https://sha1999.github.io/learning-app/` as redirect URLs for email confirmation and password recovery.
+4. Restart `npm run dev`, create an account, confirm your email if required, and sign in. To transfer existing browser progress, open **Study profile → Import previous browser progress** and confirm.
+5. For GitHub Pages, add the two environment names above as repository Actions variables. They are public build-time values. Redeploy after changing them.
+
+For email confirmation and password recovery outside the Supabase organization team, configure a custom SMTP provider in Supabase Authentication. The [default email service](https://supabase.com/docs/guides/auth/auth-smtp) is intended for development and limits recipients to project team members.
+
+Supabase Auth handles account registration, login, email verification and password recovery. The app stores its existing learning state per authenticated account and queues unsynced changes in account-specific browser storage. It retries when the connection returns. You can see sync status in Study profile. Changes saved from another device are loaded on the next sign-in or page refresh. Concurrent edits to the same field use the latest saved value, while quiz passes and best scores are preserved by the database.
+
+The migration creates three tables with row-level security:
+
+| Table | Data |
+| --- | --- |
+| `study_progress` | Display name, selected week and subject, lesson and assignment visits, quiz progress and best results, notes, drafts, submissions, reviews, bookmarks, video progress, interactive exercise results, story answers and reflections, and study days. |
+| `study_activity` | Timestamped learning changes (including drafts and reflections). Autosave batches nearby changes. |
+| `course_completions` | First completion date for each track, earned when all 12 lesson quizzes are passed and all 12 assignments are marked complete. |
+
+The browser uses the public Supabase key and the signed-in user's session. The database accepts updates through its authenticated save function and allows users to read only their own records. Completion is based on the app's self-paced coursework rules, so it is a personal progress milestone.
 
 ## Your first week
 

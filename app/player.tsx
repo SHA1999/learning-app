@@ -120,6 +120,8 @@ export function Player({
         reviews,
         score: Math.max(w.score || 0, score),
         passedAt: w.passedAt ?? (success ? Date.now() : undefined),
+        lastQuizAt: Date.now(),
+        lastQuizScore: score,
       });
       window.scrollTo(0, 0);
     } else move(step + 1);
@@ -167,7 +169,7 @@ export function Player({
             <>
               <h2>{l.goal}</h2>
               <p>{l.concept}</p>
-              <Activity l={l} />
+              <Activity l={l} progress={w} update={update} />
               <div className="example">
                 <h3>Worked example</h3>
                 <p>{l.example}</p>
@@ -312,7 +314,7 @@ export function Player({
               onChange={(e) => update(l, { note: e.target.value })}
             />
             <small>
-              Saved in your <a href="#notebook">notebook</a> on this device
+              Saved in your <a href="#notebook">notebook</a>
             </small>
           </section>
           <section className="card side-note">

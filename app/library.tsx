@@ -256,7 +256,9 @@ export function Editor({ l, study, update, back }: DetailProps) {
               <button
                 className="primary"
                 disabled={!canFinish}
-                onClick={() => update(l, { submitted: true })}
+                onClick={() =>
+                  update(l, { submitted: true, submittedAt: Date.now() })
+                }
               >
                 Mark complete
                 <Check size={17} />
@@ -295,7 +297,7 @@ export function Editor({ l, study, update, back }: DetailProps) {
                 : "Name the observation first. Explain what it supports, what else could explain it and what you would test next."}
             </p>
             <small>
-              Drafts save in this browser. This assignment is self-assessed.
+              Drafts save automatically. This assignment is self-assessed.
             </small>
           </section>
         </aside>

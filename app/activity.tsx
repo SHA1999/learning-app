@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { type Lesson } from "./study";
+import { type Lesson, type Work, type Update } from "./study";
 import {
   Landmark,
   Timer,
@@ -11,24 +11,51 @@ import {
 } from "lucide-react";
 import narration from "./narration.json";
 
-export function Activity({ l }: { l: Lesson }) {
-  if (l.id === "mind-5") return <Outlier />;
+export function Activity({
+  l,
+  progress,
+  update,
+}: {
+  l: Lesson;
+  progress: Work;
+  update: Update;
+}) {
+  const exercise = (kind: string, result: Record<string, number>) =>
+    update(l, { exercise: { kind, result, completedAt: Date.now() } });
+  if (l.id === "mind-5")
+    return <Outlier record={(value) => exercise("outlier", { value })} />;
   if (l.week !== 1) return null;
   const law = l.subject === "law";
   return (
     <>
       <figure>
-        <Explainer lesson={l} />
+        <Explainer lesson={l} progress={progress} update={update} />
         <details>
           <summary>Video transcript · 30 sec</summary>
           <p>{narration[l.subject].join(" ")}</p>
         </details>
       </figure>
-      {law ? <Courts /> : <Attention />}
+      {law ? (
+        <Courts record={(level) => exercise("courts", { level })} />
+      ) : (
+        <Attention
+          record={(hits, falseAlarms) =>
+            exercise("attention", { hits, falseAlarms })
+          }
+        />
+      )}
     </>
   );
 }
-function Explainer({ lesson }: { lesson: Lesson }) {
+function Explainer({
+  lesson,
+  progress,
+  update,
+}: {
+  lesson: Lesson;
+  progress: Work;
+  update: Update;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -56,10 +83,24 @@ function Explainer({ lesson }: { lesson: Lesson }) {
         }
         onClick={toggle}
         onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPause={(e) => {
+          setPlaying(false);
+          update(lesson, {
+            videoPosition: Math.floor(e.currentTarget.currentTime),
+          });
+        }}
+        onEnded={() =>
+          update(lesson, { videoCompletedAt: Date.now(), videoPosition: 30 })
+        }
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         onError={() => fail(true)}
-        onTimeUpdate={(e) => seek(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const time = e.currentTarget.currentTime;
+          seek(time);
+          const checkpoint = Math.floor(time / 5) * 5;
+          if (checkpoint > (progress.videoPosition ?? 0))
+            update(lesson, { videoPosition: checkpoint });
+        }}
       />
       {error ? (
         <p role="alert">Video unavailable. Expand the transcript below.</p>
@@ -111,7 +152,7 @@ function Explainer({ lesson }: { lesson: Lesson }) {
     </div>
   );
 }
-function Courts() {
+function Courts({ record }: { record: (level: number) => void }) {
   const [pick, select] = useState(0);
   const levels = [
     [
@@ -134,7 +175,10 @@ function Courts() {
         {levels.map(([level], i) => (
           <button
             aria-pressed={i === pick}
-            onClick={() => select(i)}
+            onClick={() => {
+              select(i);
+              record(i);
+            }}
             key={level}
           >
             <Landmark size={19} />
@@ -146,7 +190,11 @@ function Courts() {
     </div>
   );
 }
-function Attention() {
+function Attention({
+  record,
+}: {
+  record: (hits: number, falseAlarms: number) => void;
+}) {
   const [tick, advance] = useState(-1);
   const [hits, hit] = useState<number[]>([]);
   const trials = "OOQOOQOQOOQO";
@@ -157,6 +205,11 @@ function Attention() {
     return () => clearTimeout(timer);
   }, [tick, live]);
   const score = hits.filter((i) => trials[i] === "Q").length;
+  const recordRef = useRef(record);
+  recordRef.current = record;
+  useEffect(() => {
+    if (tick === trials.length) recordRef.current(score, hits.length - score);
+  }, [tick, score, hits.length, trials.length]);
   return (
     <div className="lab">
       <h3>Try a 12-letter task</h3>
@@ -205,7 +258,7 @@ function Attention() {
     </div>
   );
 }
-function Outlier() {
+function Outlier({ record }: { record: (value: number) => void }) {
   const [value, set] = useState(30);
   return (
     <div className="lab">
@@ -217,7 +270,11 @@ function Outlier() {
         max={65}
         aria-label="Longest reading time"
         value={value}
-        onChange={(e) => set(+e.target.value)}
+        onChange={(e) => {
+          const next = +e.target.value;
+          set(next);
+          record(next);
+        }}
       />
       <div className="between">
         <b>Mean {((20 + value) / 5).toFixed(1)}</b>

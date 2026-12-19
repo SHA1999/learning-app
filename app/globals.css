@@ -11,6 +11,44 @@
   --motion-feedback: 120ms var(--ease-out);
   --motion-enter: 180ms var(--ease-out);
 }
+.account-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.account-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: grid;
+  gap: 16px;
+}
+.account-card form,
+.account-profile {
+  display: grid;
+  gap: 12px;
+}
+.account-card input {
+  width: 100%;
+}
+.account-brand,
+.account-links button {
+  color: var(--blue);
+  font-weight: 650;
+}
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.account-profile {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
 * {
   box-sizing: border-box;
 }

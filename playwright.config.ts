@@ -14,6 +14,10 @@ export default defineConfig({
     : {
         command: "npm run dev",
         url: baseURL,
+        env: {
+          NEXT_PUBLIC_SUPABASE_URL: "",
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
+        },
         reuseExistingServer: true,
         timeout: 120000,
       },
