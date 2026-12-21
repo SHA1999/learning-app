@@ -280,50 +280,35 @@
   .state {
     display: none;
   }
-  /* On phones the sections become an iOS-style tab bar at the bottom. */
-  nav {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 30;
-    margin: 0;
-    gap: 0;
-    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
-    border-radius: 0;
-    justify-content: space-around;
-    background: var(--material);
-    -webkit-backdrop-filter: var(--material-blur);
-    backdrop-filter: var(--material-blur);
-    box-shadow: 0 -1px 0 rgb(0 0 0 / 0.08);
+  /* On phones the header scrolls away with the page, and the sections sit in
+     one full-width segmented control: nothing is pinned over the content. */
+  header {
+    position: relative;
   }
-  nav a,
-  nav a[aria-current] {
+  nav {
+    justify-self: stretch;
+    width: 100%;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 14px;
+    justify-content: stretch;
+  }
+  nav a {
     flex: 1;
+    min-width: 0;
     flex-direction: column;
     justify-content: center;
-    height: 46px;
-    padding: 0;
-    gap: 3px;
-    font-size: 10.5px;
-    font-weight: 500;
+    height: 50px;
+    padding: 0 2px;
+    gap: 2px;
+    font-size: 11px;
     letter-spacing: 0;
-    color: var(--muted);
-    background: none;
-    box-shadow: none;
-    border-radius: 10px;
+    border-radius: 11px;
+    white-space: nowrap;
   }
   nav a svg {
-    width: 23px;
-    height: 23px;
-  }
-  nav a[aria-current],
-  nav a[aria-current] svg {
-    color: var(--blue);
-  }
-  nav a:active {
-    opacity: 0.6;
-  }
-  main.shell {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    width: 20px;
+    height: 20px;
   }
   .top {
     grid-template-columns: auto 1fr;
@@ -662,13 +647,6 @@
   }
   nav {
     background: #e8e8ed;
-  }
-  @media (max-width: 665px) {
-    nav {
-      background: #fbfbfd;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
   .hero .badge,
   .save,
