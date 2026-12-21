@@ -313,6 +313,9 @@
     width: 20px;
     height: 20px;
   }
+  nav .glass-pill {
+    border-radius: 11px;
+  }
   .top {
     grid-template-columns: auto 1fr;
   }
@@ -647,11 +650,16 @@
   }
   .hero .badge,
   .save,
+  .secondary,
+  .glass-pill,
   .hero-nav button,
   .story-tag {
     background: #fff;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+  .save[aria-pressed="true"] {
+    background: var(--tint);
   }
   .story-save,
   .tile-arrow {
@@ -681,7 +689,10 @@
   }
   .filters,
   .week-input,
-  nav {
+  nav,
+  .secondary,
+  .save,
+  .glass-pill {
     box-shadow: inset 0 0 0 1px var(--line-strong);
   }
 }
