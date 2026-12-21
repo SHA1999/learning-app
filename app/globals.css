@@ -647,6 +647,7 @@ nav a[aria-current] svg {
   background: rgb(118 118 128 / 0.12);
 }
 .filters button {
+  flex: 1 1 auto;
   font-weight: 500;
   color: var(--ink);
   font-size: 13px;
