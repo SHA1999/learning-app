@@ -30,13 +30,36 @@ const sceneMs = (say: string) =>
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
+// Devices ship several voices of very different quality. Prefer the
+// high-quality ones (Premium, Enhanced, Natural, Google) over the small
+// default voices, and skip Apple's novelty voices.
+const novelty =
+  /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+function voiceScore(v: SpeechSynthesisVoice) {
+  if (!v.lang.toLowerCase().startsWith("en") || novelty.test(v.name)) return -1;
+  let score = 0;
+  if (/premium/i.test(v.name)) score += 100;
+  if (/enhanced/i.test(v.name)) score += 80;
+  if (/natural|neural|online/i.test(v.name)) score += 70;
+  if (/google/i.test(v.name)) score += 40;
+  if (/siri/i.test(v.name)) score += 60;
+  if (/compact|espeak/i.test(v.name)) score -= 50;
+  if (!v.localService) score += 10;
+  const lang = v.lang.replace("_", "-");
+  if (lang === "en-IN") score += 15;
+  else if (lang === "en-GB") score += 8;
+  else if (lang === "en-US") score += 6;
+  return score;
+}
+let chosen: SpeechSynthesisVoice | undefined;
 function pickVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  return (
-    voices.find((v) => v.lang === "en-IN") ??
-    voices.find((v) => v.lang.startsWith("en-GB")) ??
-    voices.find((v) => v.lang.startsWith("en"))
-  );
+  if (chosen) return chosen;
+  const ranked = window.speechSynthesis
+    .getVoices()
+    .filter((v) => voiceScore(v) >= 0)
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
+  chosen = ranked[0];
+  return chosen;
 }
 
 export function SceneFilm({
@@ -64,11 +87,22 @@ export function SceneFilm({
     scenes.reduce((sum, s) => sum + sceneMs(s.say), 0) / 1000,
   );
 
+  const [voiceName, setVoiceName] = useState("");
   useEffect(() => {
-    setSpeech("speechSynthesis" in window);
     setCanFull(!!document.fullscreenEnabled);
+    if (!("speechSynthesis" in window)) return;
+    setSpeech(true);
+    const synth = window.speechSynthesis;
+    // Voices load late on some browsers.
+    const ready = () => {
+      chosen = undefined;
+      setVoiceName(pickVoice()?.name ?? "");
+    };
+    ready();
+    synth.addEventListener("voiceschanged", ready);
     return () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      synth.removeEventListener("voiceschanged", ready);
+      synth.cancel();
     };
   }, []);
 
@@ -121,7 +155,7 @@ export function SceneFilm({
       const voice = pickVoice();
       if (voice) line.voice = voice;
       line.lang = voice?.lang ?? "en-IN";
-      line.rate = 1;
+      line.rate = 0.96;
       line.onend = line.onerror = () => {
         spoken = true;
         advance();
@@ -233,7 +267,11 @@ export function SceneFilm({
         {speech && (
           <button
             aria-label={sound ? "Turn narration off" : "Turn narration on"}
-            title={sound ? "Narration on" : "Narration off"}
+            title={
+              sound
+                ? "Narration on" + (voiceName ? " · " + voiceName : "")
+                : "Narration off"
+            }
             onClick={() => setSound((on) => !on)}
           >
             {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
