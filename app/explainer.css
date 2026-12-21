@@ -624,20 +624,20 @@
 }
 
 @media (max-width: 560px) {
-  .scene-stage {
+  .scene-film .scene-stage {
     aspect-ratio: auto;
     min-height: 300px;
     padding: 16px 14px;
   }
-  .chain {
+  .scene-film .chain {
     flex-direction: column;
     gap: 4px;
   }
-  .node {
+  .scene-film .node {
     max-width: 260px;
     width: 100%;
   }
-  .arrow svg {
+  .scene-film .arrow svg {
     transform: rotate(90deg);
   }
   .reader .v-split p {
