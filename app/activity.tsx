@@ -10,6 +10,8 @@ import {
   VolumeX,
 } from "lucide-react";
 import narration from "./narration.json";
+import { explainers } from "./explainers";
+import { SceneFilm } from "./explainer";
 
 export function Activity({
   l,
@@ -22,9 +24,30 @@ export function Activity({
 }) {
   const exercise = (kind: string, result: Record<string, number>) =>
     update(l, { exercise: { kind, result, completedAt: Date.now() } });
-  if (l.id === "mind-5")
-    return <Outlier record={(value) => exercise("outlier", { value })} />;
-  if (l.week !== 1) return null;
+  const outlier = l.id === "mind-5" && (
+    <Outlier record={(value) => exercise("outlier", { value })} />
+  );
+  const scenes = explainers[l.id];
+  if (l.week !== 1)
+    return (
+      <>
+        {scenes && (
+          <figure>
+            <SceneFilm
+              lesson={l}
+              scenes={scenes}
+              progress={progress}
+              update={update}
+            />
+            <details>
+              <summary>Video transcript · {scenes.length} scenes</summary>
+              <p>{scenes.map((s) => s.say).join(" ")}</p>
+            </details>
+          </figure>
+        )}
+        {outlier}
+      </>
+    );
   const law = l.subject === "law";
   return (
     <>
