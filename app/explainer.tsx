@@ -81,6 +81,8 @@ export function SceneFilm({
     });
   }, [lesson, scenes.length, update]);
 
+  const step = useRef(() => {});
+  step.current = () => (index < last ? go(index + 1) : finish());
   useEffect(() => {
     if (!playing) return;
     let alive = true;
@@ -88,8 +90,7 @@ export function SceneFilm({
     let spoken = !sound;
     const advance = () => {
       if (!alive || !timeDone || !spoken) return;
-      if (index < last) go(index + 1);
-      else finish();
+      step.current();
     };
     // With narration the voice sets the pace; without it, reading pace does.
     const ms = sound ? 2500 : sceneMs(scene.say);
@@ -112,11 +113,15 @@ export function SceneFilm({
     };
     if (sound && voice) {
       const src = narration(lesson.id, index);
-      if (!voice.src.endsWith(src)) voice.src = src;
-      voice.currentTime = 0;
       voice.addEventListener("ended", done);
       voice.addEventListener("error", done);
-      voice.play().catch(done);
+      // The tap in play() may already have started this line; let it run.
+      const started = voice.src.endsWith(src) && !voice.paused;
+      if (!started) {
+        if (!voice.src.endsWith(src)) voice.src = src;
+        voice.currentTime = 0;
+        voice.play().catch(done);
+      }
     }
     return () => {
       alive = false;
@@ -128,7 +133,10 @@ export function SceneFilm({
         voice.pause();
       }
     };
-  }, [playing, index, sound, scene.say, last, go, finish, lesson.id]);
+    // Only a new scene, play/pause or the sound switch restarts the line.
+    // The parent passes a new `update` on every save, so the step to the
+    // next scene is read through a ref instead of being a dependency.
+  }, [playing, index, sound, scene.say, lesson.id]);
 
   function play() {
     // iPhone Safari plays sound only from a tap, so start the first line
