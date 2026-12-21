@@ -2,11 +2,8 @@
   .shell {
     width: 93%;
   }
-  nav {
-    gap: 22px;
-  }
   .card {
-    padding-inline: 21px;
+    padding-inline: 22px;
   }
   .hero-art {
     width: 67%;
@@ -27,24 +24,20 @@
 }
 @media (max-width: 930px) {
   .brand {
-    font-size: 24px;
+    font-size: 19px;
   }
   .brand svg {
-    width: 32px;
+    width: 26px;
   }
   .tools {
-    gap: 4px;
+    gap: 2px;
   }
   .top {
     gap: 12px;
-    height: 68px;
   }
   nav a {
-    font-size: 14px;
+    padding-inline: 12px;
     gap: 5px;
-  }
-  nav {
-    gap: 16px;
   }
   .divider {
     margin-inline: 6px;
@@ -56,7 +49,7 @@
     grid-template-columns: minmax(0, 1fr) 265px;
   }
   .card {
-    padding-inline: 18px;
+    padding-inline: 20px;
   }
   .progress-data {
     gap: 14px;
@@ -112,22 +105,17 @@
   }
   .tools {
     justify-self: end;
-    height: 62px;
-    gap: 9px;
-  }
-  .profile span {
-    height: 34px;
-    width: 34px;
+    height: 56px;
+    gap: 4px;
   }
   nav {
     grid-column: 1/-1;
     grid-row: 2;
-    justify-content: space-between;
-    height: 47px;
-    padding: 0 3%;
+    justify-self: center;
+    margin-bottom: 10px;
   }
   nav a {
-    gap: 8px;
+    gap: 6px;
   }
   .heading {
     margin: 24px 0 19px;
@@ -166,7 +154,7 @@
     font-size: 13px;
   }
   .card {
-    padding-inline: 21px;
+    padding-inline: 22px;
   }
   .filters button {
     padding-inline: 13px;
@@ -219,7 +207,7 @@
   }
   .hero {
     display: block;
-    border-radius: 17px;
+    border-radius: 24px;
     padding-bottom: 119px;
   }
   .hero-art {
@@ -259,7 +247,7 @@
     gap: 10px;
   }
   .save {
-    background: #ffffffde;
+    background: rgb(255 255 255 / 0.85);
   }
   .primary,
   .secondary,
@@ -284,7 +272,7 @@
     position: relative;
   }
   .card {
-    border-radius: 16px;
+    border-radius: 20px;
   }
   .dashboard-grid {
     margin-top: 18px;
@@ -292,26 +280,59 @@
   .state {
     display: none;
   }
+  /* On phones the sections become an iOS-style tab bar at the bottom. */
   nav {
-    padding: 0;
-    gap: 8px;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    margin: 0;
+    gap: 0;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    justify-content: space-around;
+    background: var(--material);
+    -webkit-backdrop-filter: var(--material-blur);
+    backdrop-filter: var(--material-blur);
+    box-shadow: 0 -1px 0 rgb(0 0 0 / 0.08);
   }
-  nav a {
-    flex-direction: column;
-    font-size: 12px;
-    gap: 3px;
-    justify-content: center;
-    padding-bottom: 6px;
+  nav a,
+  nav a[aria-current] {
     flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    height: 46px;
+    padding: 0;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+    background: none;
+    box-shadow: none;
+    border-radius: 10px;
   }
-  nav {
-    height: 53px;
+  nav a svg {
+    width: 23px;
+    height: 23px;
+  }
+  nav a[aria-current],
+  nav a[aria-current] svg {
+    color: var(--blue);
+  }
+  nav a:active {
+    opacity: 0.6;
+  }
+  main.shell {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .top {
+    grid-template-columns: auto 1fr;
   }
   .profile {
     gap: 5px;
   }
   .tools {
-    height: 59px;
+    height: 52px;
   }
   .heading {
     margin: 20px 0 16px;
@@ -323,7 +344,7 @@
   .schedule,
   .progress,
   .streak {
-    padding: 19px 17px;
+    padding: 20px 18px;
   }
   .schedule {
     padding-bottom: 4px;
@@ -362,7 +383,10 @@
   .plan-row .tile {
     width: 40px;
     height: 40px;
-    border-radius: 11px;
+    border-radius: 10px;
+  }
+  .plan-row + .plan-row::before {
+    left: 51px;
   }
   .tile svg {
     width: 21px;
@@ -372,8 +396,8 @@
     gap: 6px;
   }
   .go {
-    height: 29px;
-    width: 29px;
+    height: 28px;
+    width: 28px;
   }
   .filters {
     gap: 7px;
@@ -400,7 +424,7 @@
   .outline,
   .collection,
   .dialog-body {
-    padding: 20px 17px;
+    padding: 22px 18px;
   }
   .reader p,
   .editor > p {
@@ -416,7 +440,8 @@
   .lab,
   .example,
   .feedback {
-    padding: 15px;
+    padding: 16px;
+    border-radius: 16px;
   }
   .court-btns button {
     padding: 8px;
@@ -515,8 +540,9 @@
   }
 }
 @media (max-width: 390px) {
-  nav a {
-    font-size: 11px;
+  nav a,
+  nav a[aria-current] {
+    font-size: 10px;
   }
   .meta {
     font-size: 11.5px;
@@ -550,8 +576,11 @@
     gap: 8px;
   }
   .plan-row .tile {
-    width: 35px;
+    width: 36px;
     height: 36px;
+  }
+  .plan-row + .plan-row::before {
+    left: 44px;
   }
   .schedule h2 {
     font-size: 17px;
@@ -607,10 +636,77 @@
     padding-inline: 10px;
   }
 }
+/* Reduced motion keeps colour and opacity feedback but drops movement. */
 @media (prefers-reduced-motion: reduce) {
   *,
+  *::before,
   *::after {
-    transition: none !important;
     animation: none !important;
+    transition-property:
+      color, background-color, border-color, opacity, box-shadow !important;
+  }
+  /* stories.css loads later, so these need the extra specificity. */
+  html .story-tile:hover .cover {
+    transform: translate(-50%, -50%) scale(1.015);
+  }
+  html .story-tile:active {
+    transform: none;
+  }
+}
+/* Reduced transparency turns every material solid. */
+@media (prefers-reduced-transparency: reduce) {
+  header::before {
+    background: #fbfbfd;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  nav {
+    background: #e8e8ed;
+  }
+  @media (max-width: 665px) {
+    nav {
+      background: #fbfbfd;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .hero .badge,
+  .save,
+  .hero-nav button,
+  .story-tag {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .story-save,
+  .tile-arrow {
+    background: rgb(0 0 0 / 0.7);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+/* Increased contrast: solid surfaces and defined edges. */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #4a4a4f;
+    --ink-2: #2c2c2e;
+    --line: #a1a1a6;
+    --line-strong: #6e6e73;
+    --material: #fff;
+  }
+  .card,
+  .reel,
+  dialog {
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  .filters,
+  .week-input,
+  nav {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
   }
 }

@@ -246,6 +246,56 @@ export function StoryPage(props: Props) {
   if (!list.includes(current)) return <Library {...props} id={current.id} />;
   return <Reader {...props} current={current} list={list} daily />;
 }
+// The side the next story enters from: 1 from the right, -1 from the left.
+let entering = 0;
+// Where a flick would come to rest (Apple's projection from Designing Fluid
+// Interfaces), with the snappier deceleration rate suited to paging.
+function project(velocity: number, rate = 0.99) {
+  return ((velocity / 1000) * rate) / (1 - rate);
+}
+// Progressive resistance past an edge instead of a hard stop.
+function rubberband(offset: number, size: number, c = 0.55) {
+  return (offset * size * c) / (size + c * Math.abs(offset));
+}
+// A critically damped spring (no overshoot) that starts from the current
+// position and the finger's velocity, so there is no seam at release.
+function spring(
+  el: HTMLElement,
+  from: number,
+  to: number,
+  velocity: number,
+  response: number,
+  onFrame?: (position: number) => boolean,
+  done?: () => void,
+) {
+  const omega = (2 * Math.PI) / response;
+  const x0 = from - to;
+  let start: number | undefined;
+  let frame = 0;
+  const step = (time: number) => {
+    start ??= time;
+    const t = (time - start) / 1000;
+    const x = (x0 + (velocity + omega * x0) * t) * Math.exp(-omega * t);
+    const position = to + x;
+    el.style.transform = `translateX(${position}px)`;
+    if (onFrame?.(position) || (t > 0.05 && Math.abs(x) < 0.5)) {
+      if (to === 0) el.style.transform = "";
+      done?.();
+      return;
+    }
+    frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(frame);
+}
+type Drag = {
+  x: number;
+  y: number;
+  base: number;
+  offset: number;
+  axis?: "x" | "y";
+  points: [number, number][];
+};
 function Reader({
   today,
   log,
@@ -271,7 +321,23 @@ function Reader({
   const previous = list[idx - 1];
   const href = (story: Story) => "#" + root + "/" + story.id;
   const exit = daily ? "#dashboard" : "#stories";
-  const touch = useRef<[number, number] | null>(null);
+  const reel = useRef<HTMLDivElement>(null);
+  const drag = useRef<Drag | null>(null);
+  const motion = useRef<(() => void) | null>(null);
+  // Read the entry side once per story, so later renders keep the same animation.
+  const enter = useRef({ id: "", from: 0 });
+  if (enter.current.id !== s.id) enter.current = { id: s.id, from: entering };
+  useEffect(() => {
+    entering = 0;
+    return () => {
+      motion.current?.();
+      motion.current = null;
+    };
+  }, [s.id]);
+  function go(item: Story, from: number) {
+    entering = from;
+    location.hash = href(item);
+  }
   useEffect(() => {
     function keys(e: KeyboardEvent) {
       if (
@@ -282,21 +348,119 @@ function Reader({
         (e.target as HTMLElement)?.closest("input,textarea,select,summary")
       )
         return;
-      if (e.key === "ArrowRight" && next) location.hash = href(next);
-      if (e.key === "ArrowLeft" && previous) location.hash = href(previous);
+      if (e.key === "ArrowRight" && next) go(next, 1);
+      if (e.key === "ArrowLeft" && previous) go(previous, -1);
       if (e.key === "Escape") location.hash = exit;
     }
     window.addEventListener("keydown", keys);
     return () => window.removeEventListener("keydown", keys);
   });
-  function swipe(e: TouchEvent) {
-    if (!touch.current) return;
-    const dx = e.changedTouches[0].clientX - touch.current[0],
-      dy = e.changedTouches[0].clientY - touch.current[1];
-    touch.current = null;
-    if (Math.abs(dx) < 55 || Math.abs(dy) > Math.abs(dx) * 0.75) return;
-    const item = dx < 0 ? next : previous;
-    if (item) location.hash = href(item);
+  function grab(e: TouchEvent) {
+    const el = reel.current;
+    if (
+      !el ||
+      e.touches.length !== 1 ||
+      (e.target as HTMLElement).closest("input,textarea")
+    ) {
+      drag.current = null;
+      return;
+    }
+    // Catch the card mid-flight: continue from where it is on screen.
+    motion.current?.();
+    motion.current = null;
+    const shown = getComputedStyle(el).transform;
+    const base =
+      shown && shown !== "none" ? new DOMMatrixReadOnly(shown).m41 : 0;
+    el.getAnimations().forEach((animation) => animation.cancel());
+    el.style.opacity = "";
+    if (base) el.style.transform = `translateX(${base}px)`;
+    const { clientX: x, clientY: y } = e.touches[0];
+    drag.current = {
+      x,
+      y,
+      base,
+      offset: base,
+      points: [[x, performance.now()]],
+    };
+  }
+  function follow(e: TouchEvent) {
+    const d = drag.current,
+      el = reel.current;
+    if (!d || !el || e.touches.length !== 1) return;
+    const { clientX, clientY } = e.touches[0];
+    const dx = clientX - d.x,
+      dy = clientY - d.y;
+    // Wait for a little travel, then commit to one axis.
+    if (!d.axis) {
+      if (Math.hypot(dx, dy) < 10) return;
+      d.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    }
+    if (d.axis !== "x") return;
+    let offset = d.base + dx;
+    if ((offset < 0 && !next) || (offset > 0 && !previous))
+      offset = rubberband(offset, el.offsetWidth);
+    d.offset = offset;
+    el.style.transform = `translateX(${offset}px)`;
+    d.points.push([clientX, performance.now()]);
+    if (d.points.length > 6) d.points.shift();
+  }
+  function release(e: TouchEvent) {
+    const d = drag.current,
+      el = reel.current;
+    drag.current = null;
+    if (!d || !el) return;
+    const dx = e.changedTouches[0].clientX - d.x,
+      dy = e.changedTouches[0].clientY - d.y;
+    if (!d.axis && !d.base) {
+      // No tracked movement (a very quick swipe): use the distance alone.
+      if (Math.abs(dx) < 55 || Math.abs(dy) > Math.abs(dx) * 0.75) return;
+      const item = dx < 0 ? next : previous;
+      if (item) go(item, dx < 0 ? 1 : -1);
+      return;
+    }
+    settle(d, el);
+  }
+  function settle(d: Drag, el: HTMLDivElement) {
+    const now = performance.now();
+    const recent = d.points.filter(([, t]) => now - t < 100);
+    const first = recent[0],
+      last = recent[recent.length - 1];
+    const velocity =
+      d.axis === "x" && first && last && last[1] > first[1]
+        ? (last[0] - first[0]) / ((last[1] - first[1]) / 1000)
+        : 0;
+    const width = el.offsetWidth;
+    // Decide from where the gesture is heading, not where the finger stopped.
+    const projected = d.offset + project(velocity);
+    const from = projected < 0 ? 1 : -1;
+    const item = from > 0 ? next : previous;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (
+      d.axis === "x" &&
+      item &&
+      Math.abs(projected) > Math.min(140, width * 0.3) &&
+      Math.sign(d.offset) !== -Math.sign(projected)
+    ) {
+      if (still) return go(item, from);
+      motion.current = spring(
+        el,
+        d.offset,
+        -from * width,
+        velocity,
+        0.3,
+        (position) => {
+          el.style.opacity = String(
+            1 - 0.7 * Math.min(1, Math.abs(position) / width),
+          );
+          return Math.abs(position) > width * 0.55;
+        },
+        () => go(item, from),
+      );
+    } else if (still) {
+      el.style.transform = "";
+    } else {
+      motion.current = spring(el, d.offset, 0, velocity, 0.4);
+    }
   }
   const law = s.subject === "law";
   const rightFirst = (s.index + (law ? 1 : 0) + today.getDate()) % 2 === 1;
@@ -322,15 +486,23 @@ function Reader({
       <div
         className="reel"
         key={s.id}
-        onTouchStart={(e) => {
-          if (
-            e.touches.length === 1 &&
-            !(e.target as HTMLElement).closest("input,textarea")
-          )
-            touch.current = [e.touches[0].clientX, e.touches[0].clientY];
+        ref={reel}
+        data-enter={
+          enter.current.from > 0
+            ? "next"
+            : enter.current.from < 0
+              ? "previous"
+              : undefined
+        }
+        onTouchStart={grab}
+        onTouchMove={follow}
+        onTouchEnd={release}
+        onTouchCancel={() => {
+          const d = drag.current;
+          drag.current = null;
+          if (d && reel.current && (d.axis || d.base))
+            settle({ ...d, axis: undefined, offset: d.offset }, reel.current);
         }}
-        onTouchEnd={swipe}
-        onTouchCancel={() => (touch.current = null)}
       >
         <div className="story-visual">
           <Cover story={s} />
