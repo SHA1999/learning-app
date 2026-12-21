@@ -139,10 +139,16 @@ function Explainer({
           <button
             aria-label="Toggle full screen"
             onClick={() => {
+              const video = ref.current as
+                | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+                | null;
               if (document.fullscreenElement) void document.exitFullscreen();
               else if (document.fullscreenEnabled)
-                void ref.current?.parentElement?.requestFullscreen();
-              else if (ref.current) ref.current.controls = true;
+                void video?.parentElement?.requestFullscreen();
+              // iPhone Safari only lets the video element itself go full screen.
+              else if (video?.webkitEnterFullscreen)
+                video.webkitEnterFullscreen();
+              else if (video) video.controls = true;
             }}
           >
             <Maximize size={17} />
