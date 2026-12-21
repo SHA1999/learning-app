@@ -34,6 +34,120 @@ export function SubjectBadge({ subject }: { subject: Subject }) {
     </span>
   );
 }
+/* A text box that keeps what you type to itself. Nothing in the app state
+   changes while you type, so keystrokes stay light. The text is saved when
+   you press Save, or when you move to another screen. If the page itself is
+   closed or reloaded first, the unsaved text is set aside in this browser and
+   put back in the box next time, still marked as not saved. */
+export function useNote(
+  value: string,
+  save: (text: string) => void,
+  { id, keep = true }: { id?: string; keep?: boolean } = {},
+) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const [dirty, setDirty] = useState(false);
+  const dirtyRef = useRef(false);
+  dirtyRef.current = dirty;
+  const saved = useRef(value);
+  const spare = keep && id ? "studia-unsaved:" + id : "";
+  useEffect(() => {
+    if (dirty) return;
+    saved.current = value;
+    if (ref.current && ref.current.value !== value) ref.current.value = value;
+  }, [value, dirty]);
+  const read = () => ref.current?.value ?? saved.current;
+  const forget = () => {
+    try {
+      if (spare) localStorage.removeItem(spare);
+    } catch {}
+  };
+  const commit = () => {
+    const text = read();
+    setDirty(false);
+    forget();
+    if (text !== saved.current) {
+      saved.current = text;
+      save(text);
+    }
+    return text;
+  };
+  const latest = useRef(commit);
+  latest.current = commit;
+  useEffect(() => {
+    if (!keep) return;
+    try {
+      const kept = spare ? localStorage.getItem(spare) : null;
+      if (kept != null && ref.current && kept !== ref.current.value) {
+        ref.current.value = kept;
+        setDirty(true);
+      }
+    } catch {}
+    const setAside = () => {
+      if (!spare || !dirtyRef.current) return;
+      try {
+        localStorage.setItem(spare, ref.current?.value ?? "");
+      } catch {}
+    };
+    const hidden = () => document.visibilityState === "hidden" && setAside();
+    window.addEventListener("pagehide", setAside);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener("pagehide", setAside);
+      document.removeEventListener("visibilitychange", hidden);
+      if (dirtyRef.current) latest.current();
+    };
+    // Runs once per box: the cleanup saves what was typed on the way out.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keep, spare]);
+  return {
+    ref,
+    dirty,
+    read,
+    commit,
+    onInput: () => {
+      if (!dirty) setDirty(true);
+    },
+  };
+}
+export function NoteBox({
+  id,
+  value,
+  save,
+  label,
+  placeholder,
+  savedNote,
+}: {
+  id: string;
+  value: string;
+  save: (text: string) => void;
+  label: string;
+  placeholder?: string;
+  savedNote?: ReactNode;
+}) {
+  const note = useNote(value, save, { id });
+  return (
+    <>
+      <textarea
+        ref={note.ref}
+        defaultValue={value}
+        aria-label={label}
+        placeholder={placeholder}
+        onInput={note.onInput}
+      />
+      <div className="note-actions">
+        <small>{note.dirty ? "Not saved yet" : savedNote}</small>
+        <button
+          type="button"
+          className="secondary"
+          disabled={!note.dirty}
+          onClick={note.commit}
+        >
+          {note.dirty ? "Save" : "Saved"}
+        </button>
+      </div>
+    </>
+  );
+}
 type Box = { x: number; y: number; w: number; h: number; moved: boolean };
 /* Measures the selected segment of a control so one glass highlight can
    slide between segments instead of each segment lighting up on its own. */

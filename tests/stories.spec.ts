@@ -69,6 +69,7 @@ test("daily reading works with an existing account and rolls over at midnight", 
   await page
     .getByLabel("Story reflection")
     .fill("Check whether there was a disruption.");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.reload();
   await expect(page.getByText("What the Court decided")).toBeVisible();
   await page.keyboard.press("ArrowRight");

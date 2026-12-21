@@ -90,6 +90,7 @@ test("calendar links select the week and notes follow between tabs", async ({
   const other = await context.newPage();
   await other.goto("/#lesson/mind-9");
   await other.getByLabel("Lesson notes").fill("A question about conformity");
+  await other.getByRole("button", { name: "Save", exact: true }).click();
   await page.bringToFront();
   await expect(page.getByLabel("Select week")).toHaveValue("9");
   await page.getByRole("link", { name: "Notebook", exact: true }).click();
@@ -122,6 +123,7 @@ test("legal lesson, one mistake, spaced review and writing portfolio", async ({
   await page
     .getByLabel("Lesson notes")
     .fill("Verify the trial court’s jurisdiction.");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.getByText("Continue", { exact: true }).click();
   await expect(page.getByText("Start quiz")).toBeDisabled();
   await page.getByText(/local civil court/).click();
@@ -143,6 +145,7 @@ test("legal lesson, one mistake, spaced review and writing portfolio", async ({
     .repeat(14)
     .trim();
   await page.getByLabel("Your response").fill(draft);
+  await page.getByRole("button", { name: "Save draft" }).click();
   await page.reload();
   await expect(page.getByLabel("Your response")).toHaveValue(draft);
   await expect(page.getByText("Mark complete")).toBeDisabled();
