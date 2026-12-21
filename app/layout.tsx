@@ -4,6 +4,7 @@ import type { Viewport } from "next";
 import "@fontsource-variable/lora";
 import "./globals.css";
 import "./inside.css";
+import "./explainer.css";
 import "./responsive.css";
 import "./stories/stories.css";
 
