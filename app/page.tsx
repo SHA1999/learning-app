@@ -24,7 +24,7 @@ import {
   type Study,
 } from "./study";
 import { names } from "./courses";
-import { Dialog, ItemLink } from "./shared";
+import { Dialog, GlassPill, ItemLink, useGlassPill } from "./shared";
 import { Dashboard } from "./dashboard";
 import { Curriculum, Assignments, Notebook, Editor } from "./library";
 import { Player } from "./player";
@@ -204,6 +204,7 @@ function StudyApp({ account }: { account?: Account }) {
     ),
   );
   const person = study.name || "Student";
+  const [tabs, tabPill] = useGlassPill<HTMLElement>(ready && active);
   const storyHits =
     modal === "search" && q
       ? storyBank.filter((story) =>
@@ -232,7 +233,8 @@ function StudyApp({ account }: { account?: Account }) {
             </svg>
             Studia
           </a>
-          <nav>
+          <nav className={tabPill ? "glassy" : undefined} ref={tabs}>
+            <GlassPill box={tabPill} />
             {nav.map(({ id, title, Icon }) => (
               <a
                 href={"#" + id}

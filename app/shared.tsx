@@ -7,7 +7,13 @@ import {
   NotebookPen,
   Check,
 } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { names, type Subject, subjects } from "./courses";
 import { type Lesson, type Study, type Work, passed } from "./study";
 
@@ -28,6 +34,53 @@ export function SubjectBadge({ subject }: { subject: Subject }) {
     </span>
   );
 }
+type Box = { x: number; y: number; w: number; h: number; moved: boolean };
+/* Measures the selected segment of a control so one glass highlight can
+   slide between segments instead of each segment lighting up on its own. */
+export function useGlassPill<T extends HTMLElement>(selected: unknown) {
+  const ref = useRef<T>(null);
+  const [box, setBox] = useState<Box | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const on = el.querySelector<HTMLElement>(
+        '[aria-current="page"],[aria-pressed="true"]',
+      );
+      setBox((previous) =>
+        on
+          ? {
+              x: on.offsetLeft,
+              y: on.offsetTop,
+              w: on.offsetWidth,
+              h: on.offsetHeight,
+              moved: !!previous,
+            }
+          : null,
+      );
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(el);
+    return () => resize.disconnect();
+  }, [selected]);
+  return [ref, box] as const;
+}
+export function GlassPill({ box }: { box: Box | null }) {
+  if (!box) return null;
+  return (
+    <span
+      className="glass-pill"
+      aria-hidden
+      data-moved={box.moved || undefined}
+      style={{
+        width: box.w,
+        height: box.h,
+        transform: `translate(${box.x}px, ${box.y}px)`,
+      }}
+    />
+  );
+}
 export type Filter = Subject | "all";
 export function Filters({
   value,
@@ -39,8 +92,10 @@ export function Filters({
   all?: boolean;
 }) {
   const filters: Filter[] = all ? ["all", ...subjects] : subjects;
+  const [track, pill] = useGlassPill<HTMLDivElement>(value);
   return (
-    <div className="filters">
+    <div className={"filters" + (pill ? " glassy" : "")} ref={track}>
+      <GlassPill box={pill} />
       {filters.map((f) => (
         <button
           type="button"
