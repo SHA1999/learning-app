@@ -72,6 +72,9 @@
   .plan-row {
     gap: 11px;
   }
+  .plan-row + .plan-row::before {
+    left: 57px;
+  }
   .plan-row small {
     gap: 6px;
     font-size: 12px;
@@ -357,7 +360,6 @@
   }
   .schedule .filters {
     margin-top: 16px;
-    padding-bottom: 17px;
   }
   .card h2 {
     font-size: 19px;
@@ -383,9 +385,6 @@
   .go {
     height: 28px;
     width: 28px;
-  }
-  .filters {
-    gap: 7px;
   }
   .filters button {
     font-size: 12px;
@@ -500,8 +499,8 @@
     font-size: 13px;
   }
   .week-input button {
-    height: 32px;
-    width: 27px;
+    height: 28px;
+    width: 28px;
   }
   .plan-row small {
     flex-wrap: wrap;
@@ -510,12 +509,12 @@
   .plan-row {
     gap: 10px;
   }
+  .plan-row + .plan-row::before {
+    left: 50px;
+  }
   .card.schedule,
   .card.collection {
     padding-inline: 15px;
-  }
-  .filters {
-    gap: 6px;
   }
   .filters button {
     padding-inline: 10px;
@@ -543,15 +542,13 @@
     padding-inline: 8px;
     font-size: 11.5px;
   }
-  .filters {
-    gap: 4px;
-  }
   .card.schedule,
   .card.collection {
     padding-inline: 12px;
   }
   .week-input button {
-    width: 23px;
+    height: 26px;
+    width: 26px;
   }
   .plan-row small {
     font-size: 11px;
