@@ -17,7 +17,7 @@ import {
   Volume2,
   Square,
 } from "lucide-react";
-import { Icon, Filters, type Filter } from "../shared";
+import { Icon, Filters, NoteBox, type Filter } from "../shared";
 import { dayKey } from "../study";
 import {
   dailyStories,
@@ -641,18 +641,22 @@ function Reader({
                     </small>
                   </span>
                 </summary>
-                <textarea
-                  placeholder="What’s your take?"
-                  aria-label="Story reflection"
+                <NoteBox
+                  key={s.id}
+                  id={"story:" + s.id}
                   value={progress.note || ""}
-                  onChange={(e) => record(s.id, { note: e.target.value })}
+                  label="Story reflection"
+                  placeholder="What’s your take?"
+                  save={(note) => record(s.id, { note })}
+                  savedNote={
+                    <>
+                      Saved in your{" "}
+                      <a className="text-btn" href="#notebook">
+                        notebook
+                      </a>
+                    </>
+                  }
                 />
-                <small>
-                  Saved in your{" "}
-                  <a className="text-btn" href="#notebook">
-                    notebook
-                  </a>
-                </small>
               </details>
             </div>
           )}

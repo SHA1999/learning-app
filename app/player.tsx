@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { type Question } from "./courses";
 import { type Lesson, type Study, type Update, passed, byId } from "./study";
-import { SubjectBadge, Source, Meter } from "./shared";
+import { SubjectBadge, Source, Meter, NoteBox } from "./shared";
 import { Activity } from "./activity";
 
 export type StudyProps = { study: Study; update: Update };
@@ -307,15 +307,19 @@ export function Player({
               <NotebookPen size={20} />
               Lesson notes
             </h2>
-            <textarea
+            <NoteBox
+              key={l.id}
+              id={"note:" + l.id}
               value={w.note || ""}
-              aria-label="Lesson notes"
+              label="Lesson notes"
               placeholder="What surprised you? What would you like to revisit?"
-              onChange={(e) => update(l, { note: e.target.value })}
+              save={(note) => update(l, { note })}
+              savedNote={
+                <>
+                  Saved in your <a href="#notebook">notebook</a>
+                </>
+              }
             />
-            <small>
-              Saved in your <a href="#notebook">notebook</a>
-            </small>
           </section>
           <section className="card side-note">
             <h2>

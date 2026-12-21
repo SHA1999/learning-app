@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Schedule } from "./schedule";
 import { storyBank, type RecordStory } from "./stories/model";
 import {
@@ -34,6 +34,8 @@ import {
   SubjectBadge,
   type Filter,
   Dialog,
+  NoteBox,
+  useNote,
 } from "./shared";
 import { Back, type StudyProps, type DetailProps } from "./player";
 
@@ -181,7 +183,17 @@ export function Editor({ l, study, update, back }: DetailProps) {
   const w = study.work[l.id] || {};
   const draft = w.draft || "";
   const checks = w.checks || [false, false, false];
-  const n = words(draft);
+  // The draft stays in the text box while you type and is saved with Save
+  // draft or Finish, so a keystroke only updates the word count.
+  const note = useNote(draft, (text) => update(l, { draft: text }), {
+    id: "draft:" + l.id,
+  });
+  const [n, count] = useState(() => words(draft));
+  useEffect(() => {
+    count(words(note.dirty ? note.read() : draft));
+    // note.read reads the box itself, which React doesn't track.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft, note.dirty]);
   const [title, prompt, min, ...criteria] = l.task;
   const canFinish = n >= min && checks.every(Boolean);
   const next = byId(l.subject + "-" + (l.week + 1));
@@ -198,24 +210,40 @@ export function Editor({ l, study, update, back }: DetailProps) {
           <h2>Writing brief</h2>
           <p>{prompt}</p>
           <textarea
+            ref={note.ref}
             aria-label="Your response"
             readOnly={w.submitted}
-            value={draft}
+            defaultValue={draft}
             placeholder="Write your response here…"
-            onChange={(e) => update(l, { draft: e.target.value })}
+            onInput={(e) => {
+              note.onInput();
+              count(words(e.currentTarget.value));
+            }}
           />
           <div className="between">
             <small>
               {n} / {min} words minimum
+              {note.dirty && " · Not saved yet"}
             </small>
-            <button
-              className="text-btn"
-              disabled={!n}
-              onClick={() => download(title, title + "\n\n" + draft)}
-            >
-              <Download size={16} />
-              Download
-            </button>
+            <div className="row">
+              <button
+                className="text-btn"
+                disabled={!n}
+                onClick={() => download(title, title + "\n\n" + note.read())}
+              >
+                <Download size={16} />
+                Download
+              </button>
+              {!w.submitted && (
+                <button
+                  className="secondary"
+                  disabled={!note.dirty}
+                  onClick={note.commit}
+                >
+                  {note.dirty ? "Save draft" : "Saved"}
+                </button>
+              )}
+            </div>
           </div>
           <h3>Self-review</h3>
           {criteria.map((item, i) => (
@@ -256,9 +284,10 @@ export function Editor({ l, study, update, back }: DetailProps) {
               <button
                 className="primary"
                 disabled={!canFinish}
-                onClick={() =>
-                  update(l, { submitted: true, submittedAt: Date.now() })
-                }
+                onClick={() => {
+                  note.commit();
+                  update(l, { submitted: true, submittedAt: Date.now() });
+                }}
               >
                 Mark complete
                 <Check size={17} />
@@ -297,7 +326,8 @@ export function Editor({ l, study, update, back }: DetailProps) {
                 : "Name the observation first. Explain what it supports, what else could explain it and what you would test next."}
             </p>
             <small>
-              Drafts save automatically. This assignment is self-assessed.
+              Press Save draft to keep your work. Moving to another screen also
+              saves it. This assignment is self-assessed.
             </small>
           </section>
         </aside>
@@ -318,7 +348,6 @@ export function Notebook({
       study.work[l.id]?.note?.trim() &&
       (filter === "all" || l.subject === filter),
   );
-  const [draft, write] = useState("");
   const reflections = storyBank.filter(
     (s) =>
       (study.stories[s.id]?.note?.trim() || s.id === editing) &&
@@ -326,7 +355,6 @@ export function Notebook({
   );
   function edit(l: Lesson) {
     choose(l);
-    write(study.work[l.id]?.note || "");
   }
   return (
     <>
@@ -362,10 +390,11 @@ export function Notebook({
             <h2>{s.title}</h2>
             <p>{s.reflection}</p>
             {editing === s.id ? (
-              <textarea
-                aria-label="Edit story reflection"
+              <NoteBox
+                id={"story:" + s.id}
                 value={study.stories[s.id]?.note || ""}
-                onChange={(e) => record(s.id, { note: e.target.value })}
+                label="Edit story reflection"
+                save={(note) => record(s.id, { note })}
               />
             ) : (
               <p className="pre">{study.stories[s.id]?.note}</p>
@@ -408,42 +437,71 @@ export function Notebook({
         </section>
       )}
       {chosen && (
-        <Dialog title="Lesson note" close={() => choose(null)}>
-          <select
-            aria-label="Choose lesson"
-            value={chosen.id}
-            onChange={(e) => edit(byId(e.target.value)!)}
-            disabled={draft !== (study.work[chosen.id]?.note || "")}
-          >
-            {lessons.map((l) => (
-              <option key={l.id} value={l.id}>
-                {names[l.subject]} · {l.week}. {l.title}
-              </option>
-            ))}
-          </select>
-          <textarea
-            aria-label="Note"
-            placeholder="Add your thoughts…"
-            value={draft}
-            onChange={(e) => write(e.target.value)}
-          />
-          <div className="between">
-            <button className="text-btn" onClick={() => choose(null)}>
-              Cancel
-            </button>
-            <button
-              className="primary"
-              onClick={() => {
-                update(chosen, { note: draft });
-                set(chosen.subject);
-                choose(null);
-              }}
-            >
-              {draft.trim() ? "Save note" : "Clear note"}
-            </button>
-          </div>
-        </Dialog>
+        <NoteDialog
+          key={chosen.id}
+          lesson={chosen}
+          value={study.work[chosen.id]?.note || ""}
+          pick={(id) => edit(byId(id)!)}
+          close={() => choose(null)}
+          save={(note) => {
+            update(chosen, { note });
+            set(chosen.subject);
+            choose(null);
+          }}
+        />
       )}
     </>
+  );
+}
+function NoteDialog({
+  lesson,
+  value,
+  pick,
+  close,
+  save,
+}: {
+  lesson: Lesson;
+  value: string;
+  pick: (id: string) => void;
+  close: () => void;
+  save: (note: string) => void;
+}) {
+  // Cancel discards, so nothing is kept when the dialog closes.
+  const note = useNote(value, () => {}, { keep: false });
+  const [empty, setEmpty] = useState(!value.trim());
+  return (
+    <Dialog title="Lesson note" close={close}>
+      <select
+        aria-label="Choose lesson"
+        value={lesson.id}
+        onChange={(e) => pick(e.target.value)}
+        disabled={note.dirty}
+      >
+        {lessons.map((l) => (
+          <option key={l.id} value={l.id}>
+            {names[l.subject]} · {l.week}. {l.title}
+          </option>
+        ))}
+      </select>
+      <textarea
+        ref={note.ref}
+        aria-label="Note"
+        placeholder="Add your thoughts…"
+        defaultValue={value}
+        onInput={(e) => {
+          note.onInput();
+          const blank = !e.currentTarget.value.trim();
+          if (blank !== empty) setEmpty(blank);
+        }}
+      />
+      <div className="between">
+        <button className="text-btn" onClick={close}>
+          Cancel
+        </button>
+        <button className="primary" onClick={() => save(note.read())}>
+          {empty ? "Clear note" : "Save note"}
+        </button>
+      </div>
+    </Dialog>
   );
 }
