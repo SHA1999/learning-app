@@ -621,6 +621,18 @@
     padding-inline: 10px;
   }
 }
+/* While someone types, iOS keeps nudging the page to keep the caret in view,
+   and every nudge re-blurs whatever is under the glass header. Make the
+   header solid while a text field has focus. */
+body:has(
+    textarea:focus,
+    input:not([type="checkbox"], [type="radio"], [type="range"]):focus
+  )
+  header::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #fbfbfd;
+}
 /* Reduced motion keeps colour and opacity feedback but drops movement. */
 @media (prefers-reduced-motion: reduce) {
   *,

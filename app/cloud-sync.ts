@@ -58,28 +58,47 @@ export function useCloudSync(
   }
   const flushRef = useRef(flush);
   flushRef.current = flush;
+  // Keystrokes update the study many times a second. Comparing it with the
+  // last synced copy and caching it in storage on each one blocks typing, so
+  // that work waits until typing pauses (and runs when the page is hidden).
   useEffect(() => {
     if (!account || !ready) return;
     latest.current = study;
-    setCacheAvailable(
-      writeCache(account.id, { baseline: baseline.current, current: study }),
-    );
-    if (!hasChanges(progressPatch(baseline.current, study))) return;
-    setStatus("Changes pending…");
-    const timeout = setTimeout(
-      () => void flushRef.current().catch(() => {}),
-      650,
-    );
+    const timeout = setTimeout(() => {
+      setCacheAvailable(
+        writeCache(account.id, {
+          baseline: baseline.current,
+          current: latest.current,
+        }),
+      );
+      if (!hasChanges(progressPatch(baseline.current, latest.current))) return;
+      setStatus("Changes pending…");
+      void flushRef.current().catch(() => {});
+    }, 650);
     return () => clearTimeout(timeout);
   }, [account, study, ready]);
   useEffect(() => {
     if (!account || !ready) return;
     const sync = () => void flushRef.current().catch(() => {});
+    const keep = () =>
+      writeCache(account.id, {
+        baseline: baseline.current,
+        current: latest.current,
+      });
+    const hidden = () => {
+      if (document.visibilityState !== "hidden") return;
+      keep();
+      sync();
+    };
     const timer = setInterval(sync, 5000);
     window.addEventListener("online", sync);
+    window.addEventListener("pagehide", keep);
+    document.addEventListener("visibilitychange", hidden);
     return () => {
       clearInterval(timer);
       window.removeEventListener("online", sync);
+      window.removeEventListener("pagehide", keep);
+      document.removeEventListener("visibilitychange", hidden);
     };
   }, [account, ready]);
 
