@@ -87,6 +87,6 @@ The [Institute of Education Sciences study guide](https://ies.ed.gov/ncee/wwc/Pr
 - `npm test` runs the Playwright suite using Google Chrome. Use `BROWSER_CHANNEL=msedge` for Edge or set `STUDIA_URL` to test a running instance.
 - Lesson data lives in `app/courses.ts` and `app/psychology.ts`. The app combines the tracks by week in `app/study.ts`.
 - The two Week 1 videos in `public` include English narration. Each line in `app/narration.json` corresponds to one six-second slide. The voice tracks in `scripts/audio` were recorded with Microsoft Heera (English, India). Keep the tracks and transcripts in sync when editing a lesson.
-- Weeks 2 to 12 use animated explainers instead of video files. Each lesson's scenes live in `app/explainers.ts`: one narration line and one diagram per scene. The browser reads the narration aloud when the device has a voice, and the captions show either way.
+- Weeks 2 to 12 use animated explainers instead of video files. Each lesson's scenes live in `app/explainers.ts`: one narration line and one diagram per scene. Each scene's narration is a recorded file in `public/explain`, named after the lesson and scene. It was made with the open-source Kokoro voice (af_heart) using `scripts/narrate.py`; re-record a lesson after editing its lines. Captions show either way.
 - To rebuild the videos from the slides and audio, run `node scripts/render.mjs` with an H.264-enabled FFmpeg executable on PATH or set `FFMPEG_PATH`.
 - [Artwork prompts and asset locations](docs/artwork.md) document the illustrated banners.
