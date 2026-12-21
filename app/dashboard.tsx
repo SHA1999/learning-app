@@ -240,7 +240,7 @@ export function Dashboard({ study, change, update, today }: Props) {
                   background:
                     "conic-gradient(var(--blue) " +
                     completed * 25 +
-                    "%,#edf1f7 0)",
+                    "%,var(--fill) 0)",
                 }}
               >
                 <div>
