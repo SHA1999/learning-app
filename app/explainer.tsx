@@ -30,37 +30,8 @@ const sceneMs = (say: string) =>
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
-// Devices ship several voices of very different quality. Prefer the
-// high-quality ones (Premium, Enhanced, Natural, Google) over the small
-// default voices, and skip Apple's novelty voices.
-const novelty =
-  /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
-function voiceScore(v: SpeechSynthesisVoice) {
-  if (!v.lang.toLowerCase().startsWith("en") || novelty.test(v.name)) return -1;
-  let score = 0;
-  if (/premium/i.test(v.name)) score += 100;
-  if (/enhanced/i.test(v.name)) score += 80;
-  if (/natural|neural|online/i.test(v.name)) score += 70;
-  if (/google/i.test(v.name)) score += 40;
-  if (/siri/i.test(v.name)) score += 60;
-  if (/compact|espeak/i.test(v.name)) score -= 50;
-  if (!v.localService) score += 10;
-  const lang = v.lang.replace("_", "-");
-  if (lang === "en-IN") score += 15;
-  else if (lang === "en-GB") score += 8;
-  else if (lang === "en-US") score += 6;
-  return score;
-}
-let chosen: SpeechSynthesisVoice | undefined;
-function pickVoice() {
-  if (chosen) return chosen;
-  const ranked = window.speechSynthesis
-    .getVoices()
-    .filter((v) => voiceScore(v) >= 0)
-    .sort((a, b) => voiceScore(b) - voiceScore(a));
-  chosen = ranked[0];
-  return chosen;
-}
+// Narration is pre-recorded per scene: public/explain/<lesson>-<scene>.mp3.
+const narration = (id: string, i: number) => "explain/" + id + "-" + i + ".mp3";
 
 export function SceneFilm({
   lesson,
@@ -79,32 +50,15 @@ export function SceneFilm({
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [sound, setSound] = useState(true);
-  const [speech, setSpeech] = useState(false);
   const [canFull, setCanFull] = useState(false);
+  const [voiceMs, setVoiceMs] = useState(0);
+  const audio = useRef<HTMLAudioElement>(null);
   const last = scenes.length - 1;
   const scene = scenes[index];
   const total = Math.round(
     scenes.reduce((sum, s) => sum + sceneMs(s.say), 0) / 1000,
   );
-
-  const [voiceName, setVoiceName] = useState("");
-  useEffect(() => {
-    setCanFull(!!document.fullscreenEnabled);
-    if (!("speechSynthesis" in window)) return;
-    setSpeech(true);
-    const synth = window.speechSynthesis;
-    // Voices load late on some browsers.
-    const ready = () => {
-      chosen = undefined;
-      setVoiceName(pickVoice()?.name ?? "");
-    };
-    ready();
-    synth.addEventListener("voiceschanged", ready);
-    return () => {
-      synth.removeEventListener("voiceschanged", ready);
-      synth.cancel();
-    };
-  }, []);
+  useEffect(() => setCanFull(!!document.fullscreenEnabled), []);
 
   const progressRef = useRef(progress);
   progressRef.current = progress;
@@ -127,53 +81,64 @@ export function SceneFilm({
     });
   }, [lesson, scenes.length, update]);
 
-  const voiced = sound && speech;
   useEffect(() => {
     if (!playing) return;
     let alive = true;
     let timeDone = false;
-    let spoken = !voiced;
+    let spoken = !sound;
     const advance = () => {
       if (!alive || !timeDone || !spoken) return;
       if (index < last) go(index + 1);
       else finish();
     };
-    const ms = sceneMs(scene.say);
+    // With narration the voice sets the pace; without it, reading pace does.
+    const ms = sound ? 2500 : sceneMs(scene.say);
     const timer = setTimeout(() => {
       timeDone = true;
       advance();
     }, ms);
-    // A voice can fail silently; never hold a scene forever.
-    const safety = setTimeout(() => {
-      spoken = true;
-      advance();
-    }, ms * 2.5);
-    if (voiced) {
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      const line = new SpeechSynthesisUtterance(scene.say);
-      const voice = pickVoice();
-      if (voice) line.voice = voice;
-      line.lang = voice?.lang ?? "en-IN";
-      line.rate = 0.96;
-      line.onend = line.onerror = () => {
+    // Audio can stall on a weak connection; never hold a scene forever.
+    const safety = setTimeout(
+      () => {
         spoken = true;
         advance();
-      };
-      synth.speak(line);
+      },
+      sceneMs(scene.say) * 2.5,
+    );
+    const voice = audio.current;
+    const done = () => {
+      spoken = true;
+      advance();
+    };
+    if (sound && voice) {
+      const src = narration(lesson.id, index);
+      if (!voice.src.endsWith(src)) voice.src = src;
+      voice.currentTime = 0;
+      voice.addEventListener("ended", done);
+      voice.addEventListener("error", done);
+      voice.play().catch(done);
     }
     return () => {
       alive = false;
       clearTimeout(timer);
       clearTimeout(safety);
-      if (voiced) window.speechSynthesis.cancel();
+      if (voice) {
+        voice.removeEventListener("ended", done);
+        voice.removeEventListener("error", done);
+        voice.pause();
+      }
     };
-  }, [playing, index, voiced, scene.say, last, go, finish]);
+  }, [playing, index, sound, scene.say, last, go, finish, lesson.id]);
 
   function play() {
-    // iPhone Safari only speaks after a tap; an empty line inside the tap
-    // unlocks the voice for the scenes that follow.
-    if (voiced) window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    // iPhone Safari plays sound only from a tap, so start the first line
+    // inside the tap; later scenes reuse the same unlocked element.
+    const voice = audio.current;
+    const first = ended ? 0 : index;
+    if (sound && voice) {
+      voice.src = narration(lesson.id, first);
+      void voice.play().catch(() => {});
+    }
     if (ended) {
       setIndex(0);
       setEnded(false);
@@ -202,7 +167,10 @@ export function SceneFilm({
             {i === index && !ended && started && (
               <i
                 key={index}
-                style={{ animationDuration: sceneMs(s.say) + "ms" }}
+                style={{
+                  animationDuration:
+                    (sound && voiceMs ? voiceMs : sceneMs(s.say)) + "ms",
+                }}
               />
             )}
           </span>
@@ -241,6 +209,14 @@ export function SceneFilm({
           </button>
         )}
       </div>
+      <audio
+        ref={audio}
+        preload="auto"
+        onLoadedMetadata={(e) =>
+          setVoiceMs(Math.round(e.currentTarget.duration * 1000) || 0)
+        }
+        onEmptied={() => setVoiceMs(0)}
+      />
       <p className="scene-caption" aria-live={playing ? "polite" : "off"}>
         {scene.say}
       </p>
@@ -264,19 +240,13 @@ export function SceneFilm({
         <span className="scene-count">
           {index + 1} / {scenes.length}
         </span>
-        {speech && (
-          <button
-            aria-label={sound ? "Turn narration off" : "Turn narration on"}
-            title={
-              sound
-                ? "Narration on" + (voiceName ? " · " + voiceName : "")
-                : "Narration off"
-            }
-            onClick={() => setSound((on) => !on)}
-          >
-            {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
-        )}
+        <button
+          aria-label={sound ? "Turn narration off" : "Turn narration on"}
+          title={sound ? "Narration on" : "Narration off"}
+          onClick={() => setSound((on) => !on)}
+        >
+          {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
         {canFull && (
           <button
             aria-label="Toggle full screen"
