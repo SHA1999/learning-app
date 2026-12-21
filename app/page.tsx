@@ -143,8 +143,12 @@ function StudyApp({ account }: { account?: Account }) {
   useLayoutEffect(() => {
     if (path) window.scrollTo(0, 0);
   }, [path]);
+  // Typing changes the study on every key. Serialising and writing it to
+  // storage each time blocks the keyboard, so write once typing pauses, and
+  // straight away when the page is hidden or closed.
   useEffect(() => {
-    if (!account && ready && !offline)
+    if (account || !ready || offline) return;
+    const save = () => {
       try {
         const data = JSON.stringify(study);
         if (persisted.current !== data) {
@@ -154,6 +158,16 @@ function StudyApp({ account }: { account?: Account }) {
       } catch {
         setOffline(true);
       }
+    };
+    const hidden = () => document.visibilityState === "hidden" && save();
+    const timer = setTimeout(save, 400);
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", save);
+      document.removeEventListener("visibilitychange", hidden);
+    };
   }, [study, ready, offline, account]);
   function change(values: Partial<Study>) {
     setStudy((s) => ({ ...s, ...values }));
@@ -187,7 +201,7 @@ function StudyApp({ account }: { account?: Account }) {
     search("");
   };
   const q = query.trim().toLowerCase();
-  const hits = lessons.flatMap((l) =>
+  const hits = (modal === "search" ? lessons : []).flatMap((l) =>
     [false, true].flatMap((task) =>
       [
         names[l.subject],
